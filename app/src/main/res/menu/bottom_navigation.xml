@@ -4,10 +4,18 @@
     tools:showIn="navigation_view">
 
     <group android:checkableBehavior="single">
-<!--        <item-->
-<!--            android:id="@+id/nav_transform"-->
-<!--            android:icon="@drawable/ic_camera_black_24dp"-->
-<!--            android:title="@string/menu_transform" />-->
+        <item
+            android:id="@+id/dashboardFragment"
+            android:icon="@drawable/ic_gallery_black_24dp"
+            android:title="Inicio" />
+        <item
+            android:id="@+id/categoriaFragment"
+            android:icon="@drawable/ic_mail"
+            android:title="Categoria" />
+        <item
+            android:id="@+id/nav_logout"
+            android:icon="@android:drawable/ic_lock_power_off"
+            android:title="Salir" />
 
     </group>
 </menu>

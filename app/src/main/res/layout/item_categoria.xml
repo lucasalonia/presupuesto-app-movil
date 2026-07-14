@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingVertical="11dp">
+
+    <View
+        android:id="@+id/tagIconBg"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="@drawable/bg_category_tint"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <ImageView
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:src="@drawable/ic_tag"
+        app:tint="@color/brand"
+        app:layout_constraintTop_toTopOf="@id/tagIconBg"
+        app:layout_constraintBottom_toBottomOf="@id/tagIconBg"
+        app:layout_constraintStart_toStartOf="@id/tagIconBg"
+        app:layout_constraintEnd_toEndOf="@id/tagIconBg" />
+
+    <TextView
+        android:id="@+id/tvNombre"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:text="Trabajo"
+        android:textColor="@color/text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:fontFamily="@font/manropefont"
+        app:layout_constraintTop_toTopOf="@id/tagIconBg"
+        app:layout_constraintStart_toEndOf="@id/tagIconBg"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/tvDescripcion"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_marginTop="1dp"
+        android:text="Empleo, changas y honorarios"
+        android:textColor="@color/text_muted"
+        android:textSize="12sp"
+        android:fontFamily="@font/manropefont"
+        app:layout_constraintTop_toBottomOf="@id/tvNombre"
+        app:layout_constraintStart_toEndOf="@id/tagIconBg"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

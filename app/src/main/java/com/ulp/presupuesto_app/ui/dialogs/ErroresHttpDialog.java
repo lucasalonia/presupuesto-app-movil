@@ -3,7 +3,7 @@ package com.ulp.presupuesto_app.ui.dialogs;
 import android.app.Activity;
 import android.app.AlertDialog;
 
-public class ErroresHttp {
+public class ErroresHttpDialog {
 
     private static void construirDialogo(Activity activity, String mensaje) {
         new AlertDialog.Builder(activity)

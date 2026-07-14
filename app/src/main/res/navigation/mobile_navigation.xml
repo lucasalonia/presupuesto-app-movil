@@ -5,17 +5,14 @@
     android:id="@+id/mobile_navigation"
     app:startDestination="@+id/dashboardFragment">
 
-
-
-<!--    <fragment-->
-<!--        android:id="@+id/nav_settings"-->
-<!--        android:name="com.ulp.presupuesto_app.ui.settings.SettingsFragment"-->
-<!--        android:label="@string/menu_settings"-->
-<!--        tools:layout="@layout/fragment_settings" />-->
-
     <fragment
         android:id="@+id/dashboardFragment"
         android:name="com.ulp.presupuesto_app.ui.dashboard.DashboardFragment"
-        android:label="fragment_dashboard"
+        android:label="Inicio"
         tools:layout="@layout/fragment_dashboard" />
+    <fragment
+        android:id="@+id/categoriaFragment"
+        android:name="com.ulp.presupuesto_app.ui.categoria.CategoriaFragment"
+        android:label="Categoria"
+        tools:layout="@layout/fragment_categoria" />
 </navigation>

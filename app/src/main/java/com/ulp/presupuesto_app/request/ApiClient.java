@@ -6,12 +6,12 @@ import android.content.SharedPreferences;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.ulp.presupuesto_app.models.SolicitudLoginDto;
+import com.ulp.presupuesto_app.models.Usuario;
 
 import retrofit2.Call;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 import retrofit2.http.Body;
-import retrofit2.http.FormUrlEncoded;
 import retrofit2.http.POST;
 
 public class ApiClient {
@@ -49,5 +49,7 @@ public class ApiClient {
 
         @POST("api/auth/login")
         Call<String> login(@Body SolicitudLoginDto request);
+        @POST("api/usuarios/registro")
+        Call<String> registro(@Body Usuario usuario);
     }
 }

@@ -26,6 +26,7 @@ public class LoginViewModel extends AndroidViewModel {
     private  MutableLiveData<String> mensajeErrorGenerico;
     private  MutableLiveData<String> advertenciaEmail;
     private  MutableLiveData<String> advertenciaContrasenia;
+    private MutableLiveData<Boolean> cargando;
 
 
     public LoginViewModel(@NonNull Application application) {
@@ -67,28 +68,73 @@ public class LoginViewModel extends AndroidViewModel {
         }
         return advertenciaContrasenia;
     }
-
+    public LiveData<Boolean> getCargando() {
+        if (cargando == null) {
+            cargando = new MutableLiveData<>();
+        }
+        return cargando;
+    }
 
     public void login(String correo, String contrasenia) {
         //Validaciones del front prevenir gasto de reccursos al servidor
         if (correo.isEmpty() ) {
-            advertenciaEmail.postValue("Debe ingresar un correo");
+            advertenciaEmail.setValue("Debe ingresar un correo");
             return;
         }else if(!Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
-            advertenciaEmail.postValue("Formato no valido");
+            advertenciaEmail.setValue("Formato no valido");
             return;
         }
         if (contrasenia.isEmpty()) {
-            advertenciaContrasenia.postValue("Debe ingresar una contraseña");
+            advertenciaContrasenia.setValue("Debe ingresar una contraseña");
             return;
         }
+        cargando.setValue(true);
         SolicitudLoginDto request = new SolicitudLoginDto(correo, contrasenia);
         ApiClient.MiServicioPresupuesto servicio = ApiClient.getServicio();
         Call<String> call = servicio.login(request);
-
         call.enqueue(new Callback<String>() {
             @Override
             public void onResponse(Call<String> call, Response<String> response) {
+                cargando.postValue(false);
+                if (response.isSuccessful()) {
+                    String token = response.body();
+                    ApiClient.guardarToken(getApplication(), token);
+                    loginExitoso.postValue(true);
+                }else{
+                    try {
+                        String mensaje = response.errorBody().string();
+                        if (response.code() >= 500) {
+                            codigoErrorHttpServidor.postValue(response.code()+" "+mensaje);
+                        }
+                        if (response.code() == 401 ) {
+                            codigoErrorHttpCliente.postValue(mensaje);
+                        }else {
+                            codigoErrorHttpCliente.postValue(response.code()+" "+mensaje);
+                        }
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+            }
+            @Override
+            public void onFailure(Call<String> call, Throwable t) {
+                cargando.postValue(false);
+                mensajeErrorGenerico.postValue("Error al iniciar sesión: no hay conexión.");
+            }
+        });
+    }
+
+    public void loginRapido(){
+        String correo = "test2@test.com";
+        String contrasenia = "123456";
+        SolicitudLoginDto request = new SolicitudLoginDto(correo, contrasenia);
+        ApiClient.MiServicioPresupuesto servicio = ApiClient.getServicio();
+        Call<String> call = servicio.login(request);
+        cargando.setValue(true);
+        call.enqueue(new Callback<String>() {
+            @Override
+            public void onResponse(Call<String> call, Response<String> response) {
+                cargando.postValue(false);
                 if (response.isSuccessful()) {
                     String token = response.body();
                     ApiClient.guardarToken(getApplication(), token);
@@ -112,6 +158,7 @@ public class LoginViewModel extends AndroidViewModel {
             @Override
             public void onFailure(Call<String> call, Throwable t) {
                 Log.e("Error", t.getMessage() != null ? t.getMessage() : "Error desconocido");
+                cargando.postValue(false);
                 mensajeErrorGenerico.postValue("Error al iniciar sesión: no hay conexión.");
             }
         });
