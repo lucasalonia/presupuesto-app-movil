@@ -15,4 +15,39 @@
         android:name="com.ulp.presupuesto_app.ui.categoria.CategoriaFragment"
         android:label="Categoria"
         tools:layout="@layout/fragment_categoria" />
+    <fragment
+        android:id="@+id/presupuestoFragment"
+        android:name="com.ulp.presupuesto_app.ui.presupuesto.PresupuestoFragment"
+        android:label="fragment_presupuesto"
+        tools:layout="@layout/fragment_presupuesto" >
+        <action
+            android:id="@+id/action_presupuestoFragment_to_presupuestoNuevoFragment"
+            app:destination="@id/presupuestoNuevoFragment" />
+        <action
+            android:id="@+id/action_presupuestoFragment_to_presupuestoDetalleFragment"
+            app:destination="@id/presupuestoDetalleFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/proyeccionFragment"
+        android:name="com.ulp.presupuesto_app.ui.proyecciones.ProyeccionFragment"
+        android:label="fragment_proyeccion"
+        tools:layout="@layout/fragment_proyeccion" />
+    <fragment
+        android:id="@+id/presupuestoNuevoFragment"
+        android:name="com.ulp.presupuesto_app.ui.presupuesto.PresupuestoNuevoFragment"
+        android:label="fragment_presupuesto_nuevo"
+        tools:layout="@layout/fragment_presupuesto_nuevo" >
+        <action
+            android:id="@+id/action_presupuestoNuevoFragment_to_presupuestoFragment"
+            app:destination="@id/presupuestoFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/presupuestoDetalleFragment"
+        android:name="com.ulp.presupuesto_app.ui.presupuesto.PresupuestoDetalleFragment"
+        android:label="fragment_presupuesto_detalle"
+        tools:layout="@layout/fragment_presupuesto_detalle" >
+        <action
+            android:id="@+id/action_presupuestoDetalleFragment_to_presupuestoFragment"
+            app:destination="@id/presupuestoFragment" />
+    </fragment>
 </navigation>

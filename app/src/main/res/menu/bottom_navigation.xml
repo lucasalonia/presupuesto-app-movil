@@ -4,14 +4,23 @@
     tools:showIn="navigation_view">
 
     <group android:checkableBehavior="single">
+
+        <item
+            android:id="@+id/presupuestoFragment"
+            android:icon="@drawable/ic_budget"
+            android:title="Presupuestos" />
+        <item
+            android:id="@+id/proyeccionFragment"
+            android:icon="@drawable/ic_money"
+            android:title="Proyecciones" />
         <item
             android:id="@+id/dashboardFragment"
-            android:icon="@drawable/ic_gallery_black_24dp"
+            android:icon="@drawable/ic_home"
             android:title="Inicio" />
         <item
             android:id="@+id/categoriaFragment"
-            android:icon="@drawable/ic_mail"
-            android:title="Categoria" />
+            android:icon="@drawable/ic_category"
+            android:title="Categorias" />
         <item
             android:id="@+id/nav_logout"
             android:icon="@android:drawable/ic_lock_power_off"

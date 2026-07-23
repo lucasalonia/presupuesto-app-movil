@@ -1,6 +1,7 @@
 package com.ulp.presupuesto_app.ui.registro;
 
 import android.app.Application;
+import android.util.Log;
 import android.util.Patterns;
 
 import androidx.annotation.NonNull;
@@ -18,6 +19,7 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 public class RegistroViewModel extends AndroidViewModel {
+    private static final String TAG = "RegistroViewModel";
     private MutableLiveData<Boolean> registroExitoso;
     private MutableLiveData<String> codigoErrorHttpServidor;
     private MutableLiveData<String> codigoErrorHttpCliente;
@@ -127,7 +129,8 @@ public class RegistroViewModel extends AndroidViewModel {
             @Override
             public void onFailure(Call<String> call, Throwable t) {
                 cargando.postValue(false);
-                mensajeErrorGenerico.postValue("Error al iniciar sesión: no hay conexión.");
+                mensajeErrorGenerico.postValue("Error al registrarse: no hay conexión.");
+                Log.e(TAG, "Fallo al registrar usuario", t);
             }
         });
 

@@ -19,6 +19,7 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 public class LoginViewModel extends AndroidViewModel {
+    private static final String TAG = "LoginViewModel";
 
     private  MutableLiveData<Boolean> loginExitoso;
     private  MutableLiveData<String> codigoErrorHttpServidor;
@@ -120,12 +121,13 @@ public class LoginViewModel extends AndroidViewModel {
             public void onFailure(Call<String> call, Throwable t) {
                 cargando.postValue(false);
                 mensajeErrorGenerico.postValue("Error al iniciar sesión: no hay conexión.");
+                Log.e(TAG, "Fallo al iniciar sesión", t);
             }
         });
     }
 
     public void loginRapido(){
-        String correo = "test2@test.com";
+        String correo = "p@test.com";
         String contrasenia = "123456";
         SolicitudLoginDto request = new SolicitudLoginDto(correo, contrasenia);
         ApiClient.MiServicioPresupuesto servicio = ApiClient.getServicio();
@@ -157,9 +159,9 @@ public class LoginViewModel extends AndroidViewModel {
             }
             @Override
             public void onFailure(Call<String> call, Throwable t) {
-                Log.e("Error", t.getMessage() != null ? t.getMessage() : "Error desconocido");
                 cargando.postValue(false);
                 mensajeErrorGenerico.postValue("Error al iniciar sesión: no hay conexión.");
+                Log.e(TAG, "Fallo en login rápido", t);
             }
         });
     }

@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_activo_card"
+    android:padding="18dp"
+    android:layout_marginBottom="12dp">
+
+    <TextView
+        android:id="@+id/tvEnCurso"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="EN CURSO"
+        android:textColor="#8CA3D1"
+        android:textSize="10.5sp"
+        android:letterSpacing="0.12"
+        android:textStyle="bold"
+        android:fontFamily="@font/manropefont"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/tvNombrePresupuesto"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:text="Junio 2026"
+        android:textColor="#FFFFFF"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:fontFamily="@font/manropefont"
+        app:layout_constraintTop_toBottomOf="@id/tvEnCurso"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnExpand" />
+
+
+    <TextView
+        android:id="@+id/tvFechaFinActivo"
+        android:layout_width="121dp"
+        android:layout_height="20dp"
+        android:layout_marginTop="4dp"
+        android:fontFamily="@font/manropefont"
+        android:text="Sin fecha de fin"
+        android:textColor="#B8C7E8"
+        android:textSize="12.5sp"
+        app:layout_constraintEnd_toStartOf="@id/btnExpand"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvNombrePresupuesto" />
+
+    <TextView
+        android:id="@+id/tvCantidadProyecciones"
+        android:layout_width="120dp"
+        android:layout_height="20dp"
+        android:layout_marginTop="4dp"
+        android:fontFamily="@font/manropefont"
+        android:text="6 proyecciones"
+        android:textColor="#B8C7E8"
+        android:textSize="12.5sp"
+        app:layout_constraintEnd_toStartOf="@id/btnExpand"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toEndOf="@+id/tvFechaFinActivo"
+        app:layout_constraintTop_toBottomOf="@id/tvNombrePresupuesto" />
+
+    <ImageButton
+        android:id="@+id/btnExpand"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:background="@drawable/bg_icon_circle_dark"
+        android:src="@drawable/ic_chevron_right"
+        app:tint="#FFFFFF"
+        android:contentDescription="Ver detalle"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/lblBalance"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="Balance proyectado"
+        android:textColor="#B8C7E8"
+        android:textSize="11sp"
+        android:fontFamily="@font/manropefont"
+        app:layout_constraintTop_toBottomOf="@id/tvFechaFinActivo"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/tvBalanceIn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:fontFamily="@font/manropefont"
+        android:text="+ $ 312.500"
+        android:textColor="#FFFFFF"
+        android:textSize="34sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/lblBalance"
+        app:layout_constraintVertical_bias="0.0" />
+
+    <TextView
+        android:id="@+id/tvEstadoAhorroIn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:autoText="true"
+        android:background="@drawable/bg_status_pill"
+        android:fontFamily="@font/manropefont"
+        android:paddingHorizontal="11dp"
+        android:paddingVertical="6dp"
+        android:textColor="#F2F4F3"
+        android:textSize="11.5sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/tvBalanceIn"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <View
+        android:id="@+id/divider"
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:layout_marginTop="14dp"
+        android:background="#2E4B85"
+        app:layout_constraintTop_toBottomOf="@id/tvBalanceIn"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <ImageButton
+        android:id="@+id/btnDesactivar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@android:color/transparent"
+        android:src="@drawable/ic_power"
+        app:tint="#FFFFFF"
+        android:contentDescription="Desactivar presupuesto"
+        app:layout_constraintTop_toBottomOf="@id/divider"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <TextView
+        android:id="@+id/tvDesactivar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:text="Desactivar presupuesto"
+        android:textColor="#FFFFFF"
+        android:textSize="12.5sp"
+        android:textStyle="bold"
+        android:fontFamily="@font/manropefont"
+        app:layout_constraintTop_toTopOf="@id/btnDesactivar"
+        app:layout_constraintBottom_toBottomOf="@id/btnDesactivar"
+        app:layout_constraintStart_toEndOf="@id/btnDesactivar"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

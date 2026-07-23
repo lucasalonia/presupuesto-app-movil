@@ -24,18 +24,17 @@
         app:layout_constraintEnd_toEndOf="@id/tagIconBg" />
 
     <TextView
-        android:id="@+id/tvNombre"
+        android:id="@+id/tvNombreCategoria"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="14dp"
-        android:text="Trabajo"
+        android:fontFamily="@font/manropefont"
         android:textColor="@color/text_primary"
         android:textSize="15sp"
         android:textStyle="bold"
-        android:fontFamily="@font/manropefont"
-        app:layout_constraintTop_toTopOf="@id/tagIconBg"
+        app:layout_constraintEnd_toStartOf="@id/btnEliminar"
         app:layout_constraintStart_toEndOf="@id/tagIconBg"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintTop_toTopOf="@id/tagIconBg" />
 
     <TextView
         android:id="@+id/tvDescripcion"
@@ -43,12 +42,25 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="14dp"
         android:layout_marginTop="1dp"
-        android:text="Empleo, changas y honorarios"
+        android:fontFamily="@font/manropefont"
         android:textColor="@color/text_muted"
         android:textSize="12sp"
-        android:fontFamily="@font/manropefont"
-        app:layout_constraintTop_toBottomOf="@id/tvNombre"
+        app:layout_constraintEnd_toStartOf="@id/btnEliminar"
         app:layout_constraintStart_toEndOf="@id/tagIconBg"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/tvNombreCategoria" />
+
+    <ImageButton
+        android:id="@+id/btnEliminar"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_marginEnd="36dp"
+        android:background="@drawable/bg_icon_circle"
+        android:contentDescription="Eliminar categoría"
+        android:src="@drawable/ic_delete"
+        app:layout_constraintBottom_toBottomOf="@id/tagIconBg"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tagIconBg"
+        app:layout_constraintVertical_bias="0.0"
+        app:tint="#C2452E" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
