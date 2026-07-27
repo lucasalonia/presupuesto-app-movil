@@ -4,19 +4,18 @@ public class Proyeccion {
     private int id;
     private int idPresupuesto;
     private Presupuesto presupuesto;
-    private Integer idCategoria; // Integer para permitir valores nulos (int? en C#)
+    private Integer idCategoria;
     private Categoria categoria;
     private boolean tipo;
     private String nombre = "";
     private String descripcion = "";
     private double monto;
-    private String fechaInicio;
-    private String fechaFin;
+
 
     public Proyeccion() {
     }
 
-    public Proyeccion(int id, int idPresupuesto, Presupuesto presupuesto, Integer idCategoria, Categoria categoria, boolean tipo, String nombre, String descripcion, double monto, String fechaInicio, String fechaFin) {
+    public Proyeccion(int id, int idPresupuesto, Presupuesto presupuesto, Integer idCategoria, Categoria categoria, boolean tipo, String nombre, String descripcion, double monto) {
         this.id = id;
         this.idPresupuesto = idPresupuesto;
         this.presupuesto = presupuesto;
@@ -26,8 +25,19 @@ public class Proyeccion {
         this.nombre = nombre;
         this.descripcion = descripcion;
         this.monto = monto;
-        this.fechaInicio = fechaInicio;
-        this.fechaFin = fechaFin;
+
+    }
+    public int getId() {
+        return id;
+    }
+    public void setId(int id) {
+        this.id = id;
+    }
+    public int getIdPresupuesto() {
+        return idPresupuesto;
+    }
+    public void setIdPresupuesto(int idPresupuesto) {
+        this.idPresupuesto = idPresupuesto;
     }
 
     public Presupuesto getPresupuesto() {
@@ -86,19 +96,13 @@ public class Proyeccion {
         this.monto = monto;
     }
 
-    public String getFechaInicio() {
-        return fechaInicio;
+
+    public String getTipoProyeccion(){
+        if(tipo){
+            return "Ingreso";
+        }else{
+            return "Egreso";
+        }
     }
 
-    public void setFechaInicio(String fechaInicio) {
-        this.fechaInicio = fechaInicio;
-    }
-
-    public String getFechaFin() {
-        return fechaFin;
-    }
-
-    public void setFechaFin(String fechaFin) {
-        this.fechaFin = fechaFin;
-    }
 }

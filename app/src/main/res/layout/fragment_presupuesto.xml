@@ -98,21 +98,23 @@
                     app:layout_constraintTop_toTopOf="@id/lblActivos"
                     app:layout_constraintVertical_bias="0.0" />
 
+                <!-- Anteriores -->
+
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/rvActivos"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="8dp"
                     android:clipToPadding="false"
                     android:nestedScrollingEnabled="false"
                     android:overScrollMode="never"
                     app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                    app:layout_constraintTop_toBottomOf="@id/lblActivos"
-                    app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/lblActivos"
                     tools:listitem="@layout/item_presupuesto_activo" />
 
-                <!-- Anteriores -->
                 <TextView
                     android:id="@+id/lblAnteriores"
                     android:layout_width="wrap_content"

@@ -28,10 +28,14 @@
             app:destination="@id/presupuestoDetalleFragment" />
     </fragment>
     <fragment
-        android:id="@+id/proyeccionFragment"
-        android:name="com.ulp.presupuesto_app.ui.proyecciones.ProyeccionFragment"
-        android:label="fragment_proyeccion"
-        tools:layout="@layout/fragment_proyeccion" />
+        android:id="@+id/proyeccionNuevoFragment"
+        android:name="com.ulp.presupuesto_app.ui.proyeccion.ProyeccionNuevoFragment"
+        android:label="fragment_proyeccion_nuevo"
+        tools:layout="@layout/fragment_proyeccion_nuevo" >
+        <action
+            android:id="@+id/action_proyeccionNuevoFragment_to_presupuestoDetalleFragment"
+            app:destination="@id/presupuestoDetalleFragment" />
+    </fragment>
     <fragment
         android:id="@+id/presupuestoNuevoFragment"
         android:name="com.ulp.presupuesto_app.ui.presupuesto.PresupuestoNuevoFragment"
@@ -49,5 +53,8 @@
         <action
             android:id="@+id/action_presupuestoDetalleFragment_to_presupuestoFragment"
             app:destination="@id/presupuestoFragment" />
+        <action
+            android:id="@+id/action_presupuestoDetalleFragment_to_proyeccionNuevoFragment"
+            app:destination="@id/proyeccionNuevoFragment" />
     </fragment>
 </navigation>

@@ -1,11 +1,15 @@
 package com.ulp.presupuesto_app.models;
 
+import android.os.Build;
+
+import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-public class Presupuesto {
+public class Presupuesto implements Serializable {
     private int id;
     private int idUsuario;
     private String nombre;
@@ -103,5 +107,49 @@ public class Presupuesto {
     public void setProyecciones(List<Proyeccion> proyecciones) {
         this.proyecciones = proyecciones;
     }
+
+    public double getBalanceTotal(){
+        if (proyecciones == null || proyecciones.isEmpty()) {
+            return 0.0;
+        }
+        double balance = 0.0;
+        for (Proyeccion proyeccion : proyecciones) {
+            if (proyeccion.isTipo()) {
+                balance += proyeccion.getMonto();
+            } else {
+                balance -= proyeccion.getMonto();
+            }
+        }
+        return balance;
+    }
+
+    public boolean esAhorro() {
+        return getBalanceTotal() > 0;
+    }
+    private String formatearFecha(String fechaString) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            if (fechaString == null || fechaString.trim().isEmpty()) {
+                return "";
+            }
+            try {
+                LocalDateTime fecha = null;
+                fecha = LocalDateTime.parse(fechaString);
+                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+                return fecha.format(formatter);
+            } catch (Exception e) {
+                return fechaString;
+            }
+        }
+        return fechaString;
+    }
+
+    public String getFechaInicioFormateada() {
+        return formatearFecha(fechaInicio);
+    }
+
+    public String getFechaFinFormateada() {
+        return formatearFecha(fechaFin);
+    }
+
 
 }

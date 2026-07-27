@@ -94,6 +94,8 @@ public class ApiClient {
         Call<String> eliminarCategoria(@Header("Authorization") String token, @Path("idCategoria") int idCategoria);
         @DELETE("api/presupuestos/eliminar/{id}")
         Call<String> eliminarPresupuesto(@Header("Authorization") String token, @Path("id") int idPresupuesto);
+        @DELETE("api/proyecciones/eliminar/{id}")
+        Call<String> eliminarProyeccion(@Header("Authorization") String token, @Path("id") int idProyeccion);
 
         //PUT
 

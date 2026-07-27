@@ -34,7 +34,7 @@ public class CategoriaFragment extends Fragment {
         vm = new ViewModelProvider(this).get(CategoriaViewModel.class);
         categoriaAdapter = new CategoriaAdapter(new ArrayList<>(), getContext(), getLayoutInflater());
 
-        categoriaAdapter.setOnEliminarClickListener(categoria -> {
+        categoriaAdapter.setEliminarClickListener(categoria -> {
             vm.eliminarCategoria(categoria.getId());
         });
 
@@ -42,7 +42,7 @@ public class CategoriaFragment extends Fragment {
         b.rvCategorias.setLayoutManager(glm);
         b.rvCategorias.setAdapter(categoriaAdapter);
 
-        b.etNombre.setOnFocusChangeListener(new View.OnFocusChangeListener() {
+        b.etNombreCategoria.setOnFocusChangeListener(new View.OnFocusChangeListener() {
             @Override
             public void onFocusChange(View v, boolean hasFocus) {
                 b.tvErrorNombre.setVisibility(View.INVISIBLE);
@@ -52,7 +52,7 @@ public class CategoriaFragment extends Fragment {
         b.btnGuardarCategoria.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                vm.crearCategoria(b.etNombre.getText().toString(), b.etDescripcion.getText().toString());
+                vm.crearCategoria(b.etNombreCategoria.getText().toString(), b.etDescripcionCategoria.getText().toString());
             }
         });
 
@@ -63,8 +63,8 @@ public class CategoriaFragment extends Fragment {
             EsperaDialog.adminDialog(cargando,getActivity());
         });
         vm.getCategoriaCreada().observe(getViewLifecycleOwner(), exitoso -> {
-            b.etNombre.setText("");
-            b.etDescripcion.setText("");
+            b.etNombreCategoria.setText("");
+            b.etDescripcionCategoria.setText("");
             b.tvErrorNombre.setVisibility(View.INVISIBLE);
             vm.listarCategorias();
         });

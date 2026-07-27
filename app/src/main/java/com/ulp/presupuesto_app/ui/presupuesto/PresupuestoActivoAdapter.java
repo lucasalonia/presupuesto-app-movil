@@ -1,6 +1,7 @@
 package com.ulp.presupuesto_app.ui.presupuesto;
 
 import android.content.Context;
+import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -9,6 +10,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
+import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.ulp.presupuesto_app.R;
@@ -22,8 +24,8 @@ public class PresupuestoActivoAdapter extends RecyclerView.Adapter<PresupuestoAc
     private List<Presupuesto> presupuestosActivos;
     private Context context;
     private LayoutInflater layoutInflater;
-    private OnDesactivarClickListener listener;
-    private OnDetalleClickListener listenerDetalle;
+    private DesactivarClickListener listener;
+
 
     public PresupuestoActivoAdapter(List<Presupuesto> presupuestosActivos, Context context, LayoutInflater layoutInflater) {
         this.presupuestosActivos = presupuestosActivos;
@@ -46,46 +48,28 @@ public class PresupuestoActivoAdapter extends RecyclerView.Adapter<PresupuestoAc
         if(presupuesto.getFechaFin() == null){
             holder.tvFechaFinActivo.setText("Sin Fecha de Fin");
         }else {
-            try {
-
-                java.text.SimpleDateFormat inputFormat = new java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", java.util.Locale.getDefault());
-                java.util.Date date = inputFormat.parse(presupuesto.getFechaFin());
-                java.text.SimpleDateFormat outputFormat = new java.text.SimpleDateFormat("dd/MM/yyyy", java.util.Locale.getDefault());
-                if (date != null) {
-                    holder.tvFechaFinActivo.setText("Fin: "+outputFormat.format(date));
-                } else {
-                    holder.tvFechaFinActivo.setText(presupuesto.getFechaFin());
-                }
-            } catch (Exception e) {
-                holder.tvFechaFinActivo.setText(presupuesto.getFechaFin());
-            }
+            holder.tvFechaFinActivo.setText(presupuesto.getFechaFinFormateada());
+            holder.tvFechaFinActivo.setTextColor(context.getResources().getColor(R.color.text_muted));
         }
-        if(presupuesto.getProyecciones().size() == 0){
+
+        boolean tieneProyecciones = presupuesto.getProyecciones() != null && !presupuesto.getProyecciones().isEmpty();
+        if (!tieneProyecciones) {
             holder.tvCantidadProyecciones.setText("Sin Proyecciones");
             holder.tvBalance.setText("0");
             holder.tvEstadoAhorro.setText("Sin Estado");
             holder.tvEstadoAhorro.setBackgroundResource(R.drawable.bg_status_pill_sin_estado);
-            holder.tvEstadoAhorro.setTextColor(context.getResources().getColor(R.color.white));;
-        }else {
+            holder.tvEstadoAhorro.setTextColor(context.getResources().getColor(R.color.white));
+        } else {
             holder.tvCantidadProyecciones.setText(presupuesto.getProyecciones().size() + " Proyecciones");
-            double balance = 0.0;
-
-            for (Proyeccion proyeccion : presupuesto.getProyecciones()) {
-
-                if (proyeccion.isTipo()) {
-                    balance += proyeccion.getMonto();
-                } else {
-                    balance -= proyeccion.getMonto();
-                }
-            }
-            if(balance > 0){
+            double balance = presupuesto.getBalanceTotal();
+            if (balance > 0) {
                 holder.tvBalance.setText("+" + balance);
                 holder.tvEstadoAhorro.setText("Ahorro");
-                holder.tvBalance.setTextColor(context.getResources().getColor(R.color.white));
+
                 holder.tvEstadoAhorro.setBackgroundResource(R.drawable.bg_status_pill_ahorro);
-            }else {
-                holder.tvBalance.setText("-"+balance);
-                holder.tvBalance.setTextColor(context.getResources().getColor(R.color.orange));
+            } else {
+                holder.tvBalance.setText("-" + balance);
+
                 holder.tvEstadoAhorro.setText("Desahorro");
                 holder.tvEstadoAhorro.setBackgroundResource(R.drawable.bg_status_pill_desahorro);
             }
@@ -95,9 +79,10 @@ public class PresupuestoActivoAdapter extends RecyclerView.Adapter<PresupuestoAc
             mostrarDialogoConfirmacion(presupuesto);
         });
         holder.btnExpand.setOnClickListener(v -> {
-            if (listenerDetalle != null) {
-                listenerDetalle.onDetalleClick(presupuesto);
-            }
+            Bundle bundlePresupuesto = new Bundle();
+            bundlePresupuesto.putSerializable("presupuesto", presupuesto);
+            Navigation.findNavController(v)
+                    .navigate(R.id.action_presupuestoFragment_to_presupuestoDetalleFragment, bundlePresupuesto);
         });
     }
 
@@ -123,19 +108,17 @@ public class PresupuestoActivoAdapter extends RecyclerView.Adapter<PresupuestoAc
         this.presupuestosActivos = nuevosPresupuestos;
         notifyDataSetChanged();
     }
-    public void setOnDesacativarClickListener(OnDesactivarClickListener listener) {
+    public void setDesactivarClickListener(DesactivarClickListener listener) {
         this.listener = listener;
     }
-    public void setOnDetalleClickListener(OnDetalleClickListener listenerDetalle) {
-        this.listenerDetalle = listenerDetalle;
-    }
 
-    public interface OnDesactivarClickListener {
+
+    public interface DesactivarClickListener {
         //Metodos
         void onDesactivarClick(Presupuesto presupuesto);
     }
 
-    public interface OnDetalleClickListener {
+    public interface DetalleClickListener {
         void onDetalleClick(Presupuesto presupuesto);
     }
 

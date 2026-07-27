@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.textfield.TextInputLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/tilEditarDescripcion"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="20dp"
+    app:boxBackgroundColor="#FFFFFF"
+    app:boxBackgroundMode="outline"
+    app:boxCornerRadiusBottomEnd="14dp"
+    app:boxCornerRadiusBottomStart="14dp"
+    app:boxCornerRadiusTopEnd="14dp"
+    app:boxCornerRadiusTopStart="14dp"
+    app:boxStrokeColor="@color/border"
+    app:hintEnabled="false">
+
+    <com.google.android.material.textfield.TextInputEditText
+        android:id="@+id/etEditarDescripcion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minLines="3"
+        android:gravity="top"
+        android:fontFamily="@font/manropefont"
+        android:hint="Una breve descripción del presupuesto…"
+        android:inputType="textMultiLine"
+        android:textColor="#000000"
+        android:textColorHint="#646363"
+        android:textSize="15sp" />
+
+</com.google.android.material.textfield.TextInputLayout>

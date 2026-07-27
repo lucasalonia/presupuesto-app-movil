@@ -43,7 +43,7 @@
             android:layout_height="0dp"
             android:layout_marginTop="8dp"
             app:layout_constraintTop_toBottomOf="@id/btnBack"
-            app:layout_constraintBottom_toTopOf="@id/btnGuardar"
+            app:layout_constraintBottom_toTopOf="@id/btnGuardarPresupuesto"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
 
@@ -99,7 +99,7 @@
                     app:layout_constraintTop_toBottomOf="@id/lblNombre">
 
                     <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etNombre"
+                        android:id="@+id/etNombrePresupuesto"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/manropefont"
@@ -155,7 +155,7 @@
                     app:layout_constraintTop_toBottomOf="@id/lblDescripcion">
 
                     <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etDescripcion"
+                        android:id="@+id/etDescripcionPresupuesto"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:minLines="3"
@@ -336,7 +336,7 @@
         </androidx.core.widget.NestedScrollView>
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnGuardar"
+            android:id="@+id/btnGuardarPresupuesto"
             android:layout_width="0dp"
             android:layout_height="56dp"
             android:layout_marginBottom="16dp"

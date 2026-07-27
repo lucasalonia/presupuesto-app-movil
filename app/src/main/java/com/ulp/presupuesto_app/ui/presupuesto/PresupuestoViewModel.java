@@ -5,6 +5,7 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
+import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.ulp.presupuesto_app.models.Presupuesto;
@@ -28,38 +29,38 @@ public class PresupuestoViewModel extends AndroidViewModel {
     public PresupuestoViewModel(@NonNull Application application) {
         super(application);
     }
-    public MutableLiveData<List<Presupuesto>> getPresupuestosMutable() {
+    public LiveData<List<Presupuesto>> getPresupuestosMutable() {
         if (presupuestosMutable == null) {
             presupuestosMutable = new MutableLiveData<>();
         }
         return presupuestosMutable;
     }
-    public MutableLiveData<List<Presupuesto>> getPresupuestosInactivosMutable() {
+    public LiveData<List<Presupuesto>> getPresupuestosInactivosMutable() {
         if (presupuestosInactivosMutable == null) {
             presupuestosInactivosMutable = new MutableLiveData<>();
         }
         return presupuestosInactivosMutable;
     }
 
-    public MutableLiveData<String> getCodigoErrorHttpServidor() {
+    public LiveData<String> getCodigoErrorHttpServidor() {
         if (codigoErrorHttpServidor == null) {
             codigoErrorHttpServidor = new MutableLiveData<>();
         }
         return codigoErrorHttpServidor;
     }
-    public MutableLiveData<String> getMensajeErrorGenerico() {
+    public LiveData<String> getMensajeErrorGenerico() {
         if (mensajeErrorGenerico == null) {
             mensajeErrorGenerico = new MutableLiveData<>();
         }
         return mensajeErrorGenerico;
     }
-    public MutableLiveData<String> getCodigoErrorHttpCliente() {
+    public LiveData<String> getCodigoErrorHttpCliente() {
         if (codigoErrorHttpCliente == null) {
             codigoErrorHttpCliente = new MutableLiveData<>();
         }
         return codigoErrorHttpCliente;
     }
-    public MutableLiveData<Boolean> getCargandoMutable() {
+    public LiveData<Boolean> getCargandoMutable() {
         if (cargandoMutable == null) {
             cargandoMutable = new MutableLiveData<>();
         }

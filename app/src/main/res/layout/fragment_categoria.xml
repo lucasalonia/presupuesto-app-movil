@@ -76,7 +76,7 @@
             app:layout_constraintTop_toBottomOf="@id/lblNombre">
 
             <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etNombre"
+                android:id="@+id/etNombreCategoria"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/manropefont"
@@ -133,7 +133,7 @@
             app:layout_constraintTop_toBottomOf="@id/lblDescripcion">
 
             <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etDescripcion"
+                android:id="@+id/etDescripcionCategoria"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minLines="3"

@@ -1,13 +1,325 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-
     tools:context=".ui.dashboard.DashboardFragment">
 
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white">
 
+        <!-- top bar -->
+        <TextView
+            android:id="@+id/lblPresupuestoActivoDashboard"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="PRESUPUESTO ACTIVO"
+            android:textColor="@color/text_muted"
+            android:textSize="11sp"
+            android:letterSpacing="0.1"
+            android:textStyle="bold"
+            android:fontFamily="@font/manropefont"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
 
+        <TextView
+            android:id="@+id/tvPeriodoDashboard"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:fontFamily="@font/manropefont"
+            android:text="VISTA DE EJEMPLO (EN CONSTRUCCION)"
+            android:textColor="@color/text_primary"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/lblPresupuestoActivoDashboard" />
 
+        <ImageButton
+            android:id="@+id/btnPerfilDashboard"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_icon_circle"
+            android:src="@drawable/ic_profile"
+            app:tint="@color/text_secondary"
+            android:contentDescription="Perfil"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/scrollContent"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="4dp"
+            app:layout_constraintTop_toBottomOf="@id/tvPeriodoDashboard"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingBottom="18dp">
+
+                <!-- ring: ahorro como fin último -->
+                <View
+                    android:id="@+id/ringAhorroDashboard"
+                    android:layout_width="172dp"
+                    android:layout_height="172dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_ring_ahorro"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+                <TextView
+                    android:id="@+id/lblTasaAhorroDashboard"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="TASA DE AHORRO"
+                    android:textColor="@color/text_muted"
+                    android:textSize="10.5sp"
+                    android:letterSpacing="0.08"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/manropefont"
+                    app:layout_constraintTop_toTopOf="@id/ringAhorroDashboard"
+                    app:layout_constraintBottom_toTopOf="@id/tvTasaAhorroDashboard"
+                    app:layout_constraintStart_toStartOf="@id/ringAhorroDashboard"
+                    app:layout_constraintEnd_toEndOf="@id/ringAhorroDashboard"
+                    app:layout_constraintVertical_chainStyle="packed" />
+
+                <TextView
+                    android:id="@+id/tvTasaAhorroDashboard"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="31,9%"
+                    android:textColor="@color/brand"
+                    android:textSize="34sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/manropefont"
+                    app:layout_constraintTop_toBottomOf="@id/lblTasaAhorroDashboard"
+                    app:layout_constraintBottom_toBottomOf="@id/ringAhorroDashboard"
+                    app:layout_constraintStart_toStartOf="@id/ringAhorroDashboard"
+                    app:layout_constraintEnd_toEndOf="@id/ringAhorroDashboard" />
+
+                <!-- capacity -->
+                <TextView
+                    android:id="@+id/lblCapacidadDashboard"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Capacidad de ahorro estimada"
+                    android:textColor="@color/text_muted"
+                    android:textSize="12.5sp"
+                    android:fontFamily="@font/manropefont"
+                    app:layout_constraintTop_toBottomOf="@id/ringAhorroDashboard"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvCapacidadDashboard"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="+ $ 312.500"
+                    android:textColor="#15875E"
+                    android:textSize="30sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/manropefont"
+                    app:layout_constraintTop_toBottomOf="@id/lblCapacidadDashboard"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvEstadoAhorroDashboard"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_status_pill_light_ok"
+                    android:drawableStart="@drawable/ic_check_ahorro"
+                    android:drawablePadding="7dp"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="7dp"
+                    android:text="Estás ahorrando"
+                    android:textColor="#15875E"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/manropefont"
+                    app:layout_constraintTop_toBottomOf="@id/tvCapacidadDashboard"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+                <!-- stat tiles -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/tileIngresosDashboard"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
+                    android:background="@drawable/bg_input_outline"
+                    android:padding="16dp"
+                    app:layout_constraintTop_toBottomOf="@id/tvEstadoAhorroDashboard"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/tileEgresosDashboard"
+                    app:layout_constraintHorizontal_chainStyle="spread">
+
+                    <TextView
+                        android:id="@+id/lblIngresosDashboard"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Ingresos"
+                        android:textColor="@color/text_muted"
+                        android:textSize="12sp"
+                        android:fontFamily="@font/manropefont"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tvIngresosDashboard"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="7dp"
+                        android:text="$ 980.000"
+                        android:textColor="#15875E"
+                        android:textSize="19sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/manropefont"
+                        app:layout_constraintTop_toBottomOf="@id/lblIngresosDashboard"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/tileEgresosDashboard"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
+                    android:layout_marginStart="12dp"
+                    android:background="@drawable/bg_input_outline"
+                    android:padding="16dp"
+                    app:layout_constraintTop_toBottomOf="@id/tvEstadoAhorroDashboard"
+                    app:layout_constraintStart_toEndOf="@id/tileIngresosDashboard"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                    <TextView
+                        android:id="@+id/lblEgresosDashboard"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Egresos"
+                        android:textColor="@color/text_muted"
+                        android:textSize="12sp"
+                        android:fontFamily="@font/manropefont"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tvEgresosDashboard"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="7dp"
+                        android:text="$ 667.500"
+                        android:textColor="#C2452E"
+                        android:textSize="19sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/manropefont"
+                        app:layout_constraintTop_toBottomOf="@id/lblEgresosDashboard"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- proportion bar -->
+                <LinearLayout
+                    android:id="@+id/proportionBarDashboard"
+                    android:layout_width="0dp"
+                    android:layout_height="10dp"
+                    android:layout_marginTop="18dp"
+                    android:orientation="horizontal"
+                    app:layout_constraintTop_toBottomOf="@id/tileIngresosDashboard"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                    <View
+                        android:id="@+id/barIngresosDashboard"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="980"
+                        android:background="@drawable/bg_bar_ingresos" />
+
+                    <View
+                        android:id="@+id/barEgresosDashboard"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="3dp"
+                        android:layout_weight="667"
+                        android:background="@drawable/bg_bar_egresos" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvProporcionDashboard"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Tus egresos representan el 68% de tus ingresos proyectados."
+                    android:textColor="@color/text_muted"
+                    android:textSize="12sp"
+                    android:fontFamily="@font/manropefont"
+                    app:layout_constraintTop_toBottomOf="@id/proportionBarDashboard"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+                <!-- proyecciones header -->
+                <TextView
+                    android:id="@+id/lblProyeccionesDashboard"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="Proyecciones"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/manropefont"
+                    app:layout_constraintTop_toBottomOf="@id/tvProporcionDashboard"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvVerTodasDashboard"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:text="Ver todas"
+                    android:textColor="@color/brand"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/manropefont"
+                    app:layout_constraintTop_toTopOf="@id/lblProyeccionesDashboard"
+                    app:layout_constraintBottom_toBottomOf="@id/lblProyeccionesDashboard"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvProyeccionesDashboard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:clipToPadding="false"
+                    android:nestedScrollingEnabled="false"
+                    android:overScrollMode="never"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    app:layout_constraintTop_toBottomOf="@id/lblProyeccionesDashboard"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    tools:listitem="@layout/item_proyeccion" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.core.widget.NestedScrollView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </FrameLayout>

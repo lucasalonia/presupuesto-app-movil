@@ -21,7 +21,7 @@ public class PresupuestoInactivoAdapter extends RecyclerView.Adapter<Presupuesto
     private List<Presupuesto> presupuestosInactivos;
     private Context context;
     private LayoutInflater layoutInflater;
-    private OnActivarClickListener listener;
+    private ActivarClickListener listener;
 
     public PresupuestoInactivoAdapter(List<Presupuesto> presupuestosActivos, Context context, LayoutInflater layoutInflater) {
         this.presupuestosInactivos = presupuestosActivos;
@@ -99,11 +99,11 @@ public class PresupuestoInactivoAdapter extends RecyclerView.Adapter<Presupuesto
         this.presupuestosInactivos = nuevosPresupuestos;
         notifyDataSetChanged();
     }
-    public void setOnActivarClickListener(OnActivarClickListener listener) {
+    public void setActivarClickListener(ActivarClickListener listener) {
         this.listener = listener;
     }
 
-    public interface OnActivarClickListener {
+    public interface ActivarClickListener {
         void onActivarClick(Presupuesto presupuesto);
     }
 

@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".ui.presupuesto.PresupuestoDetalleFragment">
 
-    <androidx.constraintlayout.widget.ConstraintLayout xmlns:app="http://schemas.android.com/apk/res-auto"
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/main"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -36,7 +37,21 @@
             app:layout_constraintEnd_toEndOf="parent" />
 
         <TextView
-            android:id="@+id/tvPeriodo"
+            android:id="@+id/lblTituloDetalle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:fontFamily="@font/manropefont"
+            android:letterSpacing="0.1"
+            android:text="DETALLE"
+            android:textColor="@color/text_muted"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toEndOf="@id/btnBack"
+            app:layout_constraintTop_toTopOf="@id/btnBack" />
+
+        <TextView
+            android:id="@+id/tvNombrePDetalle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="14dp"
@@ -45,29 +60,36 @@
             android:textSize="21sp"
             android:textStyle="bold"
             android:fontFamily="@font/manropefont"
-            app:layout_constraintTop_toTopOf="@id/btnBack"
+            app:layout_constraintTop_toBottomOf="@id/lblTituloDetalle"
             app:layout_constraintStart_toEndOf="@id/btnBack"
             app:layout_constraintEnd_toStartOf="@id/btnEliminarPresupuesto" />
 
         <TextView
-            android:id="@+id/tvMeta"
+            android:id="@+id/tvCuentaPPDetalle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="14dp"
-            android:text="Sin fecha de fin · 6 proyecciones"
+            android:fontFamily="@font/manropefont"
+            android:text="cantidad proyecciones"
             android:textColor="@color/text_muted"
             android:textSize="12.5sp"
-            android:fontFamily="@font/manropefont"
-            app:layout_constraintTop_toBottomOf="@id/tvPeriodo"
+            app:layout_constraintEnd_toStartOf="@id/btnEliminarPresupuesto"
             app:layout_constraintStart_toEndOf="@id/btnBack"
-            app:layout_constraintEnd_toStartOf="@id/btnEliminarPresupuesto" />
+            app:layout_constraintTop_toBottomOf="@id/tvNombrePDetalle" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/barrierHeaderDetalle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="btnBack,tvCuentaPPDetalle" />
 
         <androidx.core.widget.NestedScrollView
             android:id="@+id/scrollContent"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_marginTop="10dp"
-            app:layout_constraintTop_toBottomOf="@id/btnBack"
+            app:layout_constraintTop_toBottomOf="@id/barrierHeaderDetalle"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
@@ -100,7 +122,7 @@
                         app:layout_constraintStart_toStartOf="parent" />
 
                     <TextView
-                        android:id="@+id/tvBalance"
+                        android:id="@+id/tvBalancePDetalle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
@@ -118,7 +140,6 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
                         android:background="@drawable/bg_status_pill_ahorro"
-                        android:drawableStart="@drawable/ic_check_ahorro"
                         android:drawablePadding="7dp"
                         android:paddingHorizontal="12dp"
                         android:paddingVertical="7dp"
@@ -127,20 +148,173 @@
                         android:textSize="12.5sp"
                         android:textStyle="bold"
                         android:fontFamily="@font/manropefont"
-                        app:layout_constraintTop_toBottomOf="@id/tvBalance"
+                        app:layout_constraintTop_toBottomOf="@id/tvBalancePDetalle"
                         app:layout_constraintStart_toStartOf="parent" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- Plazo -->
+                <TextView
+                    android:id="@+id/lblPlazoDetalle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
+                    android:text="PLAZO"
+                    android:textColor="@color/text_muted"
+                    android:textSize="11sp"
+                    android:letterSpacing="0.1"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/manropefont"
+                    app:layout_constraintTop_toBottomOf="@id/cardBalance"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <TextView
+                    android:id="@+id/lblFechaInicioDetalle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Fecha inicio"
+                    android:textColor="@color/text_muted"
+                    android:textSize="11.5sp"
+                    android:fontFamily="@font/manropefont"
+                    app:layout_constraintTop_toBottomOf="@id/lblPlazoDetalle"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/lblFechaFinDetalle"
+                    app:layout_constraintHorizontal_chainStyle="spread" />
+
+                <LinearLayout
+                    android:id="@+id/rowFechaInicioDetalle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginEnd="5dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/bg_input_outline"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="13dp"
+                    app:layout_constraintTop_toBottomOf="@id/lblFechaInicioDetalle"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/rowFechaFinDetalle">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/ic_calendar"
+                        app:tint="@color/text_muted" />
+
+                    <TextView
+                        android:id="@+id/tvFechaInicioDetalle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:fontFamily="@font/manropefont"
+                        android:text="Sin Definir"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/lblFechaFinDetalle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Fecha fin"
+                    android:textColor="@color/text_muted"
+                    android:textSize="11.5sp"
+                    android:fontFamily="@font/manropefont"
+                    app:layout_constraintTop_toTopOf="@id/lblFechaInicioDetalle"
+                    app:layout_constraintStart_toEndOf="@id/lblFechaInicioDetalle"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+                <LinearLayout
+                    android:id="@+id/rowFechaFinDetalle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/bg_input_outline"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="13dp"
+                    app:layout_constraintTop_toTopOf="@id/rowFechaInicioDetalle"
+                    app:layout_constraintStart_toEndOf="@id/rowFechaInicioDetalle"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/ic_calendar"
+                        app:tint="@color/text_muted" />
+
+                    <TextView
+                        android:id="@+id/tvFechaFinDetalle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:text="Sin definir"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp"
+                        android:fontFamily="@font/manropefont" />
+                </LinearLayout>
+
+                <!-- Descripción -->
+                <TextView
+                    android:id="@+id/lblDescripcionDetalle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
+                    android:text="DESCRIPCIÓN"
+                    android:textColor="@color/text_muted"
+                    android:textSize="11sp"
+                    android:letterSpacing="0.1"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/manropefont"
+                    app:layout_constraintTop_toBottomOf="@id/rowFechaInicioDetalle"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <LinearLayout
+                    android:id="@+id/btnDescripcionDetalle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/bg_input_outline"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="13dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:layout_constraintTop_toBottomOf="@id/lblDescripcionDetalle"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                    <TextView
+                        android:id="@+id/tvDescripcionDetalle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Sin descripción"
+                        android:textColor="#C0C6D0"
+                        android:textSize="14sp"
+                        android:fontFamily="@font/manropefont" />
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_marginStart="8dp"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="@color/text_muted" />
+                </LinearLayout>
 
                 <!-- stat tiles -->
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/tileIngresos"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
+                    android:layout_marginTop="20dp"
                     android:background="@drawable/bg_input_outline"
                     android:padding="16dp"
-                    app:layout_constraintTop_toBottomOf="@id/cardBalance"
+                    app:layout_constraintTop_toBottomOf="@id/btnDescripcionDetalle"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toStartOf="@id/tileEgresos"
                     app:layout_constraintHorizontal_chainStyle="spread">
@@ -161,14 +335,14 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="7dp"
-                        android:text="$ 980.000"
+                        android:fontFamily="@font/manropefont"
+                        android:text="-"
                         android:textColor="#15875E"
                         android:textSize="19sp"
                         android:textStyle="bold"
-                        android:fontFamily="@font/manropefont"
-                        app:layout_constraintTop_toBottomOf="@id/lblIngresos"
+                        app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintBottom_toBottomOf="parent" />
+                        app:layout_constraintTop_toBottomOf="@id/lblIngresos" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -176,11 +350,11 @@
                     android:id="@+id/tileEgresos"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
+                    android:layout_marginTop="20dp"
                     android:layout_marginStart="12dp"
                     android:background="@drawable/bg_input_outline"
                     android:padding="16dp"
-                    app:layout_constraintTop_toBottomOf="@id/cardBalance"
+                    app:layout_constraintTop_toBottomOf="@id/btnDescripcionDetalle"
                     app:layout_constraintStart_toEndOf="@id/tileIngresos"
                     app:layout_constraintEnd_toEndOf="parent">
 
@@ -200,16 +374,40 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="7dp"
-                        android:text="$ 667.500"
+                        android:fontFamily="@font/manropefont"
+                        android:text="-"
                         android:textColor="#C2452E"
                         android:textSize="19sp"
                         android:textStyle="bold"
-                        android:fontFamily="@font/manropefont"
-                        app:layout_constraintTop_toBottomOf="@id/lblEgresos"
+                        app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintBottom_toBottomOf="parent" />
+                        app:layout_constraintTop_toBottomOf="@id/lblEgresos" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAgregarProyeccion"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:backgroundTint="@color/brand"
+                    android:fontFamily="@font/manropefont"
+                    android:text="Agregar monto proyectado"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:paddingVertical="12dp"
+                    app:cornerRadius="15dp"
+                    app:icon="@drawable/ic_add"
+                    app:iconTint="#FFFFFF"
+                    app:iconGravity="textStart"
+                    app:iconPadding="8dp"
+                    app:layout_constraintTop_toBottomOf="@id/tileIngresos"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
 
                 <!-- Ingresos list -->
                 <TextView
@@ -222,27 +420,8 @@
                     android:textSize="16sp"
                     android:textStyle="bold"
                     android:fontFamily="@font/manropefont"
-                    app:layout_constraintTop_toBottomOf="@id/tileIngresos"
+                    app:layout_constraintTop_toBottomOf="@id/btnAgregarProyeccion"
                     app:layout_constraintStart_toStartOf="parent" />
-
-                <TextView
-                    android:id="@+id/btnAgregarIngreso"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="?attr/selectableItemBackground"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:drawableStart="@drawable/ic_add"
-                    android:drawableTint="@color/brand"
-                    android:drawablePadding="6dp"
-                    android:text="Agregar"
-                    android:textColor="@color/brand"
-                    android:textSize="12.5sp"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/manropefont"
-                    app:layout_constraintTop_toTopOf="@id/lblListaIngresos"
-                    app:layout_constraintBottom_toBottomOf="@id/lblListaIngresos"
-                    app:layout_constraintEnd_toEndOf="parent" />
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/rvIngresos"
@@ -272,25 +451,6 @@
                     app:layout_constraintTop_toBottomOf="@id/rvIngresos"
                     app:layout_constraintStart_toStartOf="parent" />
 
-                <TextView
-                    android:id="@+id/btnAgregarEgreso"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="?attr/selectableItemBackground"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:drawableStart="@drawable/ic_add"
-                    android:drawableTint="@color/brand"
-                    android:drawablePadding="6dp"
-                    android:text="Agregar"
-                    android:textColor="@color/brand"
-                    android:textSize="12.5sp"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/manropefont"
-                    app:layout_constraintTop_toTopOf="@id/lblListaEgresos"
-                    app:layout_constraintBottom_toBottomOf="@id/lblListaEgresos"
-                    app:layout_constraintEnd_toEndOf="parent" />
-
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/rvEgresos"
                     android:layout_width="match_parent"
@@ -307,6 +467,15 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
         </androidx.core.widget.NestedScrollView>
+
+        <TextView
+            android:id="@+id/tvIdPresupuestoDetalle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="TextView"
+            android:visibility="invisible"
+            tools:layout_editor_absoluteX="176dp"
+            tools:layout_editor_absoluteY="43dp" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

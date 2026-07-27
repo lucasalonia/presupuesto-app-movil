@@ -20,7 +20,7 @@ public class CategoriaAdapter  extends RecyclerView.Adapter<CategoriaAdapter.Cat
     private List<Categoria> categorias;
     private Context context;
     private LayoutInflater layoutInflater;
-    private OnEliminarClickListener listener;
+    private EliminarClickListener listener;
 
     public CategoriaAdapter(List<Categoria> categorias, Context context, LayoutInflater layoutInflater) {
         this.categorias = categorias;
@@ -60,7 +60,7 @@ public class CategoriaAdapter  extends RecyclerView.Adapter<CategoriaAdapter.Cat
                 .setNegativeButton("Cancelar", null)
                 .show();
     }
-    public void setOnEliminarClickListener(OnEliminarClickListener listener) {
+    public void setEliminarClickListener(EliminarClickListener listener) {
         this.listener = listener;
     }
     public void actualizarLista(List<Categoria> nuevasCategorias) {
@@ -72,7 +72,7 @@ public class CategoriaAdapter  extends RecyclerView.Adapter<CategoriaAdapter.Cat
     public int getItemCount() {
         return categorias.size();
     }
-    public interface OnEliminarClickListener {
+    public interface EliminarClickListener {
         void onEliminarClick(Categoria categoria);
     }
     public class CategoriaViewHolder extends RecyclerView.ViewHolder {

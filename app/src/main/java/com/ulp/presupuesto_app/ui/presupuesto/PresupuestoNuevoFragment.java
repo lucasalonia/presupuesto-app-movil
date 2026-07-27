@@ -40,7 +40,7 @@ public class PresupuestoNuevoFragment extends Fragment {
             }
         });
 
-        b.etNombre.setOnFocusChangeListener(new View.OnFocusChangeListener() {
+        b.etNombrePresupuesto.setOnFocusChangeListener(new View.OnFocusChangeListener() {
             @Override
             public void onFocusChange(View v, boolean hasFocus) {
                 if (hasFocus) {
@@ -59,10 +59,10 @@ public class PresupuestoNuevoFragment extends Fragment {
             SelectorFechaDialog.mostrar(getContext(), b.tvFechaFin, fechaIso -> fechaFinIso = fechaIso);
         });
 
-        b.btnGuardar.setOnClickListener(new View.OnClickListener() {
+        b.btnGuardarPresupuesto.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                vm.crearPresupuesto(b.etNombre.getText().toString(), b.etDescripcion.getText().toString(), fechaInicioIso, fechaFinIso);
+                vm.crearPresupuesto(b.etNombrePresupuesto.getText().toString(), b.etDescripcionPresupuesto.getText().toString(), fechaInicioIso, fechaFinIso);
             }
         });
 

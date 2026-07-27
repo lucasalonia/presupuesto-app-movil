@@ -37,24 +37,20 @@ public class PresupuestoFragment extends Fragment {
         b = FragmentPresupuestoBinding.inflate(inflater, container, false);
         vm = new ViewModelProvider(this).get(PresupuestoViewModel.class);
 
+
+        //Para Luca del futuro: Usar un solo adpter para ambos recyclerViews. Diferenciar estados o tipos de forma interna al adapter
         adapterPresupuestoActivo = new PresupuestoActivoAdapter(new ArrayList<>(), getContext(), getLayoutInflater());
         adapterPresupuestoInactivo = new PresupuestoInactivoAdapter(new ArrayList<>(), getContext(), getLayoutInflater());
 
         GridLayoutManager glm = new GridLayoutManager(getContext(), 1, GridLayoutManager.VERTICAL, false);
         GridLayoutManager glmInactivo = new GridLayoutManager(getContext(), 1, GridLayoutManager.VERTICAL, false);
 
-        adapterPresupuestoActivo.setOnDesacativarClickListener(presupuesto -> {
+        adapterPresupuestoActivo.setDesactivarClickListener(presupuesto -> {
             vm.desactivarPresupuesto(presupuesto.getId());
         });
-        adapterPresupuestoInactivo.setOnActivarClickListener(presupuesto -> {
+        adapterPresupuestoInactivo.setActivarClickListener(presupuesto -> {
             vm.activarPresupuesto(presupuesto.getId());
         });
-        adapterPresupuestoActivo.setOnDetalleClickListener(presupuesto -> {
-            Navigation.findNavController(b.getRoot()).navigate(R.id.action_presupuestoFragment_to_presupuestoDetalleFragment);
-        });
-
-
-
         b.rvAnteriores.setLayoutManager(glmInactivo);
         b.rvAnteriores.setAdapter(adapterPresupuestoInactivo);
         b.rvActivos.setLayoutManager(glm);
